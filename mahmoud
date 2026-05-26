@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تهنئة عيد الأضحى المبارك</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #0b1d3a;
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* حبل الأنوار الاحتفالية في الخلفية */
+        #lightsOverlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(255, 215, 0, 0.2) 10%, transparent 70%);
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 1s ease;
+        }
+
+        /* تأثير الأنوار اللي بتقل وتزيد */
+        @keyframes dimmingLights {
+            0% { opacity: 0.2; filter: drop-shadow(0 0 5px #ffd700); }
+            50% { opacity: 1; filter: drop-shadow(0 0 25px #ffd700); }
+            100% { opacity: 0.2; filter: drop-shadow(0 0 5px #ffd700); }
+        }
+
+        .twinkling-active {
+            opacity: 1 !important;
+            animation: dimmingLights 2.5s infinite ease-in-out;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            z-index: 10;
+            max-width: 450px;
+            width: 85%;
+        }
+
+        h1 {
+            color: #ffd700;
+            margin-bottom: 10px;
+            font-size: 28px;
+            text-shadow: 0 2px 10px rgba(255, 215, 0, 0.3);
+        }
+
+        p {
+            color: #e0e0e0;
+            font-size: 16px;
+            margin-bottom: 25px;
+        }
+
+        input {
+            width: 85%;
+            padding: 12px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 16px;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.9);
+            color: #333;
+            font-weight: bold;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            border-color: #ffd700;
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+
+        button {
+            background-color: #ffd700;
+            color: #0b1d3a;
+            border: none;
+            padding: 12px 35px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.2);
+        }
+
+        button:hover {
+            background-color: #fff;
+            transform: scale(1.05);
+            box-shadow: 0 4px 20px rgba(255, 255, 255, 0.4);
+        }
+
+        #greetingOutput {
+            margin-top: 30px;
+            font-size: 22px;
+            font-weight: bold;
+            color: #00ffcc;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.6s ease;
+            line-height: 1.6;
+            text-shadow: 0 2px 8px rgba(0, 255, 204, 0.2);
+        }
+
+        .show-greeting {
+            opacity: 1 !important;
+            transform: translateY(0) !important;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="lightsOverlay"></div>
+
+    <div class="card">
+        <h1>عيد أضحى مبارك 🐑🌙</h1>
+        <p>اكتب اسمك الكريم لتظهر تهنئتك الخاصة:</p>
+        
+        <input type="text" id="usernameInput" placeholder="اكتب اسمك هنا..." required>
+        <br>
+        <button onclick="generateGreeting()">اضغط هنا للعرض</button>
+        
+        <div id="greetingOutput"></div>
+    </div>
+
+    <script>
+        function generateGreeting() {
+            const nameInput = document.getElementById("usernameInput").value.trim();
+            const greetingBox = document.getElementById("greetingOutput");
+            const lights = document.getElementById("lightsOverlay");
+
+            if (nameInput === "") {
+                alert("من فضلك أدخل اسمك أولاً يا صديقي! 😊");
+                return;
+            }
+
+            greetingBox.innerText = `كل عام وأنت بخير يا ${nameInput} بمناسبة عيد الأضحى المبارك! 🎈✨`;
+            greetingBox.classList.add("show-greeting");
+            lights.classList.add("twinkling-active");
+        }
+    </script>
+</body>
+</html>
